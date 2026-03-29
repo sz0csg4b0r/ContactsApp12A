@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using ContactsApp12A.Model;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -16,13 +17,33 @@ namespace ContactsApp12A
     /// </summary>
     public partial class MainWindow : Window
     {
+        List<Contact> contacts;
+        
         public MainWindow()
         {
             InitializeComponent();
+            contacts = new List<Contact>();
+            ReadDatabase();
+        }
+
+        private void ReadDatabase()
+        {
+            using (SQLite.SQLiteConnection connection = new SQLite.SQLiteConnection(App.databasePath))
+            {
+                connection.CreateTable<Contact>();
+                contacts = connection.Table<Contact>().ToList();
+            }
+            if (contacts!= null)
+            {
+                contactsListView.ItemsSource = contacts;
+            }
+
         }
 
         private void newContactBtn_Click(object sender, RoutedEventArgs e)
         {
+            NewContactWindow newContactWindow = new NewContactWindow();
+            newContactWindow.ShowDialog();
 
         }
 
