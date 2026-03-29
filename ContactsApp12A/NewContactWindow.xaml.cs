@@ -42,14 +42,7 @@ namespace ContactsApp12A
                 connection.CreateTable<Contact>();
                 connection.Insert(contact);
             }
-
-
-
-
-
-
-
-
+            // zárjuk be...
         }
     }
 }

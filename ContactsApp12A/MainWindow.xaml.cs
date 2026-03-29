@@ -44,7 +44,7 @@ namespace ContactsApp12A
         {
             NewContactWindow newContactWindow = new NewContactWindow();
             newContactWindow.ShowDialog();
-
+            // kell egy read....
         }
 
         private void filterBox_TextChanged(object sender, TextChangedEventArgs e)
