@@ -37,23 +37,38 @@ namespace ContactsApp12A
             {
                 contactsListView.ItemsSource = contacts;
             }
-
         }
 
         private void newContactBtn_Click(object sender, RoutedEventArgs e)
         {
             NewContactWindow newContactWindow = new NewContactWindow();
             newContactWindow.ShowDialog();
-            // kell egy read....
+            ReadDatabase();
         }
 
         private void filterBox_TextChanged(object sender, TextChangedEventArgs e)
         {
+            //Adatszűrés
+            var filteredList = contacts
+                .Where(c=>c.Name.ToLower().Contains(filterBox.Text.ToLower())).ToList();
+            //Adat->View
+            contactsListView.ItemsSource = filteredList;
+
 
         }
 
         private void contactsListView_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            //Kiválasztott objektum 
+            Contact selectedContact = (Contact)contactsListView.SelectedItem;
+
+            // 
+            if(selectedContact != null)
+            {
+                ContactDetailsWindow contactDetailsWindow = new ContactDetailsWindow(selectedContact);
+                contactDetailsWindow.ShowDialog();
+                ReadDatabase();
+            }
 
         }
     }

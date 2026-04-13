@@ -1,0 +1,32 @@
+﻿<Window x:Class="ContactsApp12A.ContactDetailsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ContactsApp12A"
+        mc:Ignorable="d"
+        FontSize="22"
+        Background="Lavender"
+        Title="ContactDetailsWindow" Height="500" Width="600">
+    <StackPanel>
+        <TextBlock Margin="10" Text="Név:" />
+        <TextBox x:Name="nameTextBox" Margin="10" />
+        <TextBlock Margin="10" Text="E-mail" />
+        <TextBox x:Name="emailTextBox" Margin="10" />
+        <TextBlock Margin="10" Text="Telefonszám:" />
+        <TextBox x:Name="phoneTextBox" Margin="10" />
+        <Button x:Name="updateBtn"
+                Click="updateBtn_Click"
+                Content="Módosítás"
+                Margin="20"
+                Background="CornflowerBlue"
+                ></Button>
+        <Button x:Name="deleteBtn"
+                Click="deleteBtn_Click"
+                Content="Törlés"
+                Margin="20"
+                 Background="IndianRed"
+                Foreground="White"
+                ></Button>
+    </StackPanel>
+</Window>

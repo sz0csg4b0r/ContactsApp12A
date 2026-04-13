@@ -10,7 +10,7 @@ namespace ContactsApp12A
     public partial class App : Application
     {
         //Adatbázis beállítás
-        static string databaseName = "Contacts.db";
+        static string databaseName = "ContactsX.db";
         static string folderPath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
         public static string databasePath = System.IO.Path.Combine(folderPath, databaseName);
 
